@@ -1,24 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import Register from './components/Register';
+import { Login } from './components/Login'; // 👈 Correct path if the file is inside /components
+import { AdminLogin } from './components/adminLogin';
+import { TodoList } from './components/todoList';
+import { UserTodoList } from './components/userTodoList';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/adminLogin" element={<AdminLogin />} />
+        <Route path="/todoList" element={<TodoList />} />
+        <Route path="/userTodoList" element={<UserTodoList />} />
+      </Routes>
+    </HashRouter>
   );
 }
 
